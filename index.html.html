@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Java Backend & Microservices — 100 Scenario MCQs</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#172033;background:#f4f6fb;--primary:#2452a4;--primary-dark:#14213d;--danger:#c93535;--warn:#c77700;--ok:#157f4b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100dvh;background:#f4f6fb;color:#172033;overflow-x:clip}
+html:fullscreen,html:-webkit-full-screen{background:#f4f6fb;overflow-y:auto}
+.page{min-height:100dvh;display:flex;flex-direction:column}
+.hero{background:linear-gradient(125deg,#14213d,#2b509c);color:#fff;padding:28px 18px 24px;text-align:center}
+.wrap{max-width:960px;margin:0 auto;width:100%}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,3.6vw,32px);line-height:1.25;letter-spacing:-.01em}
+.hero p{margin:0 auto;max-width:680px;color:#dce6ff;font-size:clamp(13.5px,1.8vw,15px);line-height:1.5}
+.meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.pill{background:#ffffff22;border:1px solid #ffffff38;padding:6px 11px;border-radius:999px;font-size:12px;white-space:nowrap}
+main{flex:1;max-width:960px;width:100%;margin:0 auto;padding:22px 16px 36px;display:flex;flex-direction:column}
+.hidden{display:none!important}
+.start-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 0}
+.start-card{width:100%;max-width:620px;margin:0 auto;background:#fff;border:1px solid #dfe5f0;border-radius:16px;padding:26px 24px;box-shadow:0 6px 24px rgba(23,32,51,.07)}
+.start-card h2{margin:0 0 8px;font-size:21px;color:#14213d;text-align:center}
+.start-card p{margin:0 0 18px;font-size:14.5px;color:#4a5875;line-height:1.5;text-align:center}
+.rule-list{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:10px}
+.rule-list li{display:flex;gap:12px;align-items:flex-start;background:#f7f9fd;border:1px solid #e6ebf4;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;color:#24324d}
+.rule-icon{width:24px;height:24px;border-radius:50%;background:#e6eefc;color:#2452a4;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(244,246,251,.96);backdrop-filter:blur(8px);padding:12px 0;margin-bottom:10px;border-bottom:1px solid #dfe6f2;display:flex;flex-direction:column;gap:9px}
+.toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toolbar-left,.toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.count-label{font-size:14px;font-weight:750;color:#172033}
+.sec-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:#e8f5ee;color:#14643e;border:1px solid #bfe5cf}
+.sec-pill.warn{background:#fff6e5;color:#9a5b00;border-color:#f5d598}
+.sec-pill.danger{background:#ffecec;color:#a82424;border-color:#f3b5b5}
+.timer-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:750;background:#eaf0fb;color:#1d428a;border:1px solid #c8d7f3;font-variant-numeric:tabular-nums}
+.timer-pill.warn{background:#fff6e5;color:#9a5b00;border-color:#f5d598}
+.timer-pill.danger{background:#ffecec;color:#a82424;border-color:#f3b5b5}
+.save-pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:#eef2f7;color:#4a5875;border:1px solid #dbe2ee}
+.resume-box{background:#eef4ff;border:1px solid #c5d6f7;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;color:#1d3b75;line-height:1.45}
+.resume-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.resume-actions button{flex:1;min-width:140px}
+.fs-chip{background:#eaf0fb;color:#2452a4;border:1px solid #c8d7f3;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;min-height:auto}
+.progress{height:8px;background:#dce2ef;border-radius:999px;overflow:hidden;width:100%}
+.bar{height:100%;width:0;background:#2452a4;transition:width .2s ease}
+button{border:0;border-radius:10px;padding:10px 16px;font-size:14.5px;font-weight:700;cursor:pointer;touch-action:manipulation;min-height:42px;transition:transform .08s ease,opacity .15s ease}
+button:active{transform:scale(.98)}
+.primary{background:#2452a4;color:#fff}
+.secondary{background:#e2e8f4;color:#1c2c4d}
+.danger-btn{background:#c93535;color:#fff}
+.full-btn{width:100%;min-height:48px;font-size:15.5px}
+.card{background:#fff;border:1px solid #e2e7f0;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 3px 12px rgba(23,32,51,.05)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.number{font-weight:800;font-size:14px;color:#2452a4}
+.topic{font-size:12px;font-weight:700;color:#455a7c;background:#edf2fb;padding:4px 10px;border-radius:999px}
+.question{font-size:16px;font-weight:650;line-height:1.5;margin:0 0 14px;color:#14213d}
+.option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid #e4e8f0;border-radius:10px;margin:8px 0;cursor:pointer;line-height:1.45;font-size:15px;transition:border-color .12s ease,background .12s ease}
+.option:hover{background:#f7f9fd;border-color:#9db2d8}
+.option:has(input:checked){border-color:#2452a4;background:#eef4ff}
+.option input{margin-top:3px;width:17px;height:17px;accent-color:#2452a4;flex-shrink:0}
+.option.correct{border-color:#25a56a;background:#edfbf4}
+.option.wrong{border-color:#d94b4b;background:#fff1f1}
+.feedback{display:none;margin-top:12px;padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
+.feedback.show{display:block}
+.good{background:#edfbf4;color:#14643e}
+.bad{background:#fff1f1;color:#922e2e}
+#result{display:none;background:#fff;border:1px solid #dce3ef;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 4px 18px rgba(23,32,51,.06)}
+#result h2{margin:0 0 8px;font-size:22px}
+.score{font-size:34px;font-weight:800;color:#2452a4;margin-bottom:6px}
+.auto-banner{background:#fff1f1;border:1px solid #f2b4b4;color:#922222;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:650;margin-bottom:14px;line-height:1.45}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.sum-box{border-radius:12px;padding:12px;border:1px solid #e2e8f4;background:#f7f9fd;text-align:center}
+.sum-box .num{display:block;font-size:22px;font-weight:800;color:#14213d}
+.sum-box .lbl{font-size:12px;font-weight:650;color:#5b6984}
+.sum-box.ok{background:#edfbf4;border-color:#bce8d2}.sum-box.ok .num{color:#157f4b}
+.sum-box.bad{background:#fff1f1;border-color:#f3c0c0}.sum-box.bad .num{color:#c93535}
+.share-box{margin:16px 0;padding:18px;background:#f5f8fe;border:1px solid #d7e2f7;border-radius:14px}
+.share-box h3{margin:0 0 6px;font-size:16.5px;color:#14213d}
+.share-box p{margin:0 0 12px;font-size:13.5px;color:#4a5875;line-height:1.45}
+.share-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.share-row input{flex:1;min-width:210px;padding:11px 13px;border:1.5px solid #cbd6ea;border-radius:10px;font-size:15px;font-family:inherit;color:#172033;background:#fff;outline:none}
+.share-row select{padding:11px 12px;border:1.5px solid #cbd6ea;border-radius:10px;font-size:14px;font-family:inherit;color:#172033;background:#fff;outline:none;cursor:pointer}
+.share-row input:focus,.share-row select:focus{border-color:#2452a4;box-shadow:0 0 0 3px rgba(36,82,164,.14)}
+.share-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.share-actions button{flex:1;min-width:170px}
+.share-status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.45;display:none}
+.share-status.show{display:block}
+.share-status.ok{background:#edfbf4;color:#14643e;border:1px solid #bce8d2}
+.share-status.warn{background:#fff8eb;color:#8a5200;border:1px solid #f2d29b}
+.share-status.err{background:#fff1f1;color:#922e2e;border:1px solid #f3c0c0}
+.vlog{margin:14px 0;padding:12px 14px;background:#f7f9fd;border:1px solid #e3e9f4;border-radius:12px;font-size:13.5px}
+.vlog ul{margin:6px 0 0;padding-left:18px}
+.vlog li{margin:4px 0;color:#3d4c68}
+.result-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.result-actions button{flex:1;min-width:150px}
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.66);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.28);text-align:left;animation:popIn .16s ease-out}
+@keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#fff1f1;color:#b42323;margin-bottom:10px}
+.modal-card h3{margin:0 0 6px;font-size:18px;color:#14213d}
+.modal-card p{margin:0 0 14px;font-size:14px;color:#4a5875;line-height:1.45}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:#f6f8fc;border:1px solid #e2e8f4;border-radius:12px;padding:10px;text-align:center}
+.stat-box .val{display:block;font-size:20px;font-weight:800;color:#14213d}
+.stat-box .lbl{font-size:11.5px;color:#62718d;font-weight:600}
+.stat-box.danger .val{color:#c93535}
+.modal-note{font-size:12.5px;color:#8e3232;background:#fff5f5;border-radius:10px;padding:9px 11px;margin-bottom:14px;line-height:1.4}
+.modal-actions{display:flex;gap:8px}
+.modal-actions button{flex:1}
+.footer{text-align:center;color:#7a8498;font-size:12.5px;padding:24px 8px 8px}
+@media(max-width:640px){
+  .hero{padding:22px 14px 18px}
+  main{padding:14px 12px 28px}
+  .start-card{padding:20px 16px}
+  .card{padding:16px 14px}
+  .toolbar-row{gap:8px}
+  .toolbar-actions{width:100%}
+  .toolbar-actions button{flex:1}
+  .share-row{flex-direction:column}
+  #result{padding:18px 15px}
+}
+</style></head><body>
+<div class="page">
+<header class="hero"><div class="wrap"><h1>Java Backend &amp; Microservices — 100 MCQs</h1>
+<p>Scenario-based assessment for 3+ years experience. Choose the best answer for every question, then submit to view and share your results.</p>
+<div class="meta"><span class="pill">Core Java</span><span class="pill">Java 8</span><span class="pill">JDBC</span><span class="pill">Servlets</span><span class="pill">Spring Boot</span><span class="pill">Microservices</span><span class="pill">MySQL</span><span class="pill">100 Questions</span></div></div></header>
+<main>
+<div id="start-screen" class="start-wrap">
+<section class="start-card">
+<h2>Exam Security &amp; Instructions</h2>
+<p>This assessment runs with active exam proctoring. Please review the rules before starting:</p>
+<ul class="rule-list">
+<li><span class="rule-icon">1</span><span><b>Time Duration &amp; Auto-Save:</b> You have <b>60 minutes</b>. Your answers are auto-saved automatically as you go, and the exam auto-submits when time ends.</span></li>
+<li><span class="rule-icon">2</span><span><b>Full-Screen Mode:</b> Full-screen is requested when the exam begins. Exiting full-screen logs a violation.</span></li>
+<li><span class="rule-icon">3</span><span><b>Tab &amp; Focus Monitoring:</b> Switching browser tabs or leaving the exam window logs a violation.</span></li>
+<li><span class="rule-icon">4</span><span><b>Auto-Submit Limit:</b> Maximum <b>3 violations</b> allowed. Reaching 3 violations automatically submits your exam.</span></li>
+</ul>
+<div id="resume-box" class="resume-box hidden">
+<div id="resume-info"></div>
+<div class="resume-actions">
+<button type="button" class="primary" onclick="startExam(true)">Resume Saved Exam</button>
+<button type="button" class="secondary" onclick="startExam(false)">Start Fresh (60:00)</button>
+</div>
+</div>
+<button class="primary full-btn" id="start-fresh-btn" onclick="startExam(false)">Start Exam in Full-Screen (60 Min)</button>
+</section>
+</div>
+<div id="exam-area" class="hidden">
+<div class="toolbar">
+<div class="toolbar-row">
+<div class="toolbar-left">
+<span class="count-label" id="count">0 / 100 answered</span>
+<span class="timer-pill" id="timer-badge">Time: 60:00</span>
+<span class="sec-pill" id="violation-badge">Violations: 0 / 3</span>
+<span class="save-pill" id="autosave-badge">Auto-save ready</span>
+<button type="button" class="fs-chip hidden" id="fs-chip" onclick="enterFullscreenManual()">Full-Screen</button>
+</div>
+<div class="toolbar-actions" id="toolbar-actions">
+<button type="button" class="secondary" onclick="jumpNextUnanswered()">Next Unanswered</button>
+<button type="button" class="secondary" onclick="openResetConfirm()">Reset</button>
+<button type="button" class="primary" onclick="submitQuiz(false)">Submit Answers</button>
+</div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+<div id="quiz"></div>
+<section id="result"></section>
+<div class="footer">Proctored assessment • Select one radio option per question</div>
+</div>
+</main>
+</div>
+
+<div id="warning-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="warn-title">
+<div class="modal-card">
+<div class="modal-badge">Security Violation</div>
+<h3 id="warn-title">Warning</h3>
+<p id="warn-detail"></p>
+<div class="stat-grid">
+<div class="stat-box danger"><span class="val" id="warn-count">1 / 3</span><span class="lbl">Violations</span></div>
+<div class="stat-box"><span class="val" id="warn-remaining">2</span><span class="lbl">Remaining Attempts</span></div>
+</div>
+<div class="modal-note" id="warn-note">Avoid switching tabs, losing window focus, or exiting full-screen. Reaching 3 violations will auto-submit your exam.</div>
+<div class="modal-actions">
+<button type="button" class="primary" id="warn-resume-btn" onclick="resumeFromWarning()">Resume Exam</button>
+</div>
+</div>
+</div>
+
+<div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+<div class="modal-card">
+<h3 id="confirm-title">Restart Assessment?</h3>
+<p>This will clear all selected answers and reset your exam session.</p>
+<div class="modal-actions">
+<button type="button" class="secondary" onclick="closeResetConfirm()">Cancel</button>
+<button type="button" class="danger-btn" onclick="confirmResetQuiz()">Reset Exam</button>
+</div>
+</div>
+</div>
+
+<script>
+const questions = [["Core Java", "A production service creates millions of short-lived objects and experiences frequent GC pauses. Which change should you investigate first?", ["Increase the number of static fields", "Reduce unnecessary object creation and profile allocation hotspots", "Call System.gc() after every request", "Make every class Serializable"], 1, "Profile allocations and reduce avoidable temporary objects; explicit GC calls are not a reliable fix."], ["Core Java", "A class must prevent callers from changing its internal List while still allowing read access. What is the safest API design?", ["Return the mutable internal List directly", "Return an unmodifiable view or defensive copy", "Make the List public", "Use a protected List"], 1, "Do not expose mutable internal state. A defensive copy also prevents changes through the returned reference."], ["Core Java", "Two Employee objects have the same employeeId but different names. A HashSet should treat them as duplicates. What must be implemented consistently?", ["Only toString()", "Only compareTo()", "equals() and hashCode() based on employeeId", "Only finalize()"], 2, "Hash-based collections use hashCode to find a bucket and equals to check equality."], ["Core Java", "A HashMap key's field used by hashCode() is changed after insertion. A later get(key) unexpectedly returns null. Why?", ["HashMap sorts keys automatically", "The key may now hash to a different bucket", "HashMap accepts only immutable values", "The map converts keys to strings"], 1, "Mutating equality/hash fields after insertion breaks lookup assumptions. Prefer immutable keys."], ["Core Java", "A shared counter is incremented by many threads. Some increments are lost. Which option provides an atomic increment?", ["int counter++", "volatile int counter; counter++", "AtomicInteger.incrementAndGet()", "Thread.sleep(1)"], 2, "AtomicInteger uses atomic operations; volatile alone does not make compound increments atomic."], ["Core Java", "A method must release a file resource even if an exception occurs. Which construct is preferred?", ["try-finally with manual cleanup only", "try-with-resources", "catch(Exception) and ignore", "System.exit(0)"], 1, "try-with-resources closes AutoCloseable resources automatically."], ["Core Java", "A subclass overrides a method, but a call through a superclass reference executes the subclass implementation. Which concept explains this?", ["Compile-time constant folding", "Runtime polymorphism", "Method hiding for instance methods", "Serialization"], 1, "Overridden instance methods are dispatched dynamically based on the actual object."], ["Core Java", "A class should allow only one instance within a classloader and provide controlled access. Which pattern is commonly used?", ["Factory Method", "Singleton", "Observer", "Decorator"], 1, "Singleton controls construction and exposes a shared instance; thread safety and classloader scope matter."], ["Core Java", "A method accepts a parameter typed as List and must work with ArrayList and LinkedList. Which design principle is being applied?", ["Program to an interface", "Use concrete types everywhere", "Avoid polymorphism", "Use reflection"], 0, "Depending on the List abstraction reduces coupling to a specific implementation."], ["Core Java", "An application catches NullPointerException and continues, hiding a data defect. What is the better approach?", ["Catch and ignore all RuntimeExceptions", "Validate inputs and handle only recoverable cases meaningfully", "Replace every null with an empty string", "Disable exception stack traces"], 1, "Prevent invalid state where possible and handle exceptions at an appropriate boundary."], ["Core Java", "A field is accessed by multiple threads; updates must become visible, but increments are not performed. Which keyword can help visibility?", ["transient", "volatile", "native", "strictfp"], 1, "volatile establishes visibility/order guarantees, but does not make compound operations atomic."], ["Core Java", "A developer uses == to compare two separately-created String objects with equal text. What should be used?", ["equals()", "hashCode() == 0", "compareTo() == 1", "getClass()"], 0, "String.equals compares character content; == compares references."], ["Core Java", "A large list is frequently searched for membership, and ordering is not required. Which collection usually gives average O(1) lookup?", ["ArrayList", "LinkedList", "HashSet", "Stack"], 2, "HashSet provides average constant-time contains when hashes are well distributed."], ["Core Java", "A class has a field that must not be serialized. Which modifier is relevant to default Java serialization?", ["volatile", "transient", "synchronized", "abstract"], 1, "transient fields are skipped by default serialization."], ["Core Java", "A thread pool is overwhelmed because tasks are submitted faster than they complete. Which improvement is most appropriate?", ["Create an unlimited thread per task", "Use a bounded queue and an explicit rejection/back-pressure policy", "Increase all timeouts indefinitely", "Swallow task exceptions"], 1, "Bounded execution resources prevent unbounded memory growth and make overload behavior explicit."], ["Java 8", "A list of orders must be filtered for PAID status and transformed into order IDs. Which Java 8 feature fits best?", ["Reflection", "Stream API with filter() and map()", "wait()/notify()", "Serialization"], 1, "Streams express a pipeline: filter the orders, then map each to its ID."], ["Java 8", "A stream pipeline has filter(), map(), and collect(). Nothing runs until collect() is called. Why?", ["Streams are always parallel", "Intermediate operations are lazy", "filter() starts a new thread", "collect() is a compiler directive"], 1, "Intermediate stream operations are lazy; a terminal operation triggers traversal."], ["Java 8", "A developer needs to group employees by department and count each group. Which collector is suitable?", ["Collectors.joining()", "Collectors.groupingBy(Employee::getDepartment, Collectors.counting())", "Collectors.toSet() only", "Optional.of()"], 1, "groupingBy with counting produces a department-to-count map."], ["Java 8", "A method receives a nullable customer lookup result and wants to avoid repeated null checks. Which type can represent possible absence?", ["Stream", "Optional<Customer>", "Runnable", "Predicate<Customer>"], 1, "Optional communicates that a value may be absent and supports map/orElse/orElseGet."], ["Java 8", "A fallback object is expensive to create and should be created only when needed. Which method should be preferred?", ["orElse(expensiveCall())", "orElseGet(() -> expensiveCall())", "get()", "ifPresent()"], 1, "orElse evaluates its argument eagerly; orElseGet evaluates the supplier only when empty."], ["Java 8", "A method reference is used as list.forEach(System.out::println). What is it shorthand for?", ["An annotation", "A lambda expression that invokes the referenced method", "A constructor", "A default interface method"], 1, "Method references provide concise syntax when a lambda simply calls an existing method."], ["Java 8", "A custom functional interface has one abstract method and several default methods. Is it still functional?", ["No, it can contain only one method total", "Yes, it may have one abstract method; default/static methods are allowed", "Only if it extends Thread", "Only if every method is static"], 1, "A functional interface has exactly one abstract method; default and static methods do not count."], ["Java 8", "Two independent CPU-heavy transformations are applied to a large collection. What should be considered before parallelStream()?", ["Parallel streams are always faster", "Measure workload, data size, thread-safety, and common-pool contention", "Parallel streams preserve every side effect order", "Use parallel streams for every database call"], 1, "Parallelism has overhead and shared-pool implications; benchmark realistic workloads."], ["Java 8", "A stream is used to update a shared ArrayList inside forEach on a parallel stream. What is the main risk?", ["The list becomes immutable", "Concurrent modification/data race because ArrayList is not thread-safe", "The stream becomes sequential automatically", "The JVM disables garbage collection"], 1, "Avoid unsafe shared mutable state; use collectors or thread-safe designs."], ["Java 8", "A map must return a default value only when a key is absent. Which method is designed for this?", ["computeIfAbsent()", "replaceAll()", "entrySet()", "containsValue()"], 0, "computeIfAbsent computes and stores a value when the mapping is absent or null."], ["Java 8", "A date-only business value such as invoice due date should not contain a time or time zone. Which API is appropriate?", ["Date", "LocalDate", "Instant", "ZonedDateTime"], 1, "LocalDate represents a date without time or zone."], ["Java 8", "A developer wants to compose two predicates: customer is active AND has credit. Which method is available?", ["Predicate.and()", "Function.join()", "Consumer.merge()", "Supplier.then()"], 0, "Predicate.and combines boolean conditions."], ["JDBC", "An endpoint inserts customer data using values supplied by users. Which JDBC API best prevents SQL injection?", ["Statement with string concatenation", "PreparedStatement with placeholders", "CallableStatement with concatenated SQL", "ResultSet metadata"], 1, "PreparedStatement binds values separately from SQL syntax."], ["JDBC", "A batch import inserts 50,000 rows. Which technique can reduce round trips?", ["Execute one insert per connection", "Use PreparedStatement.addBatch() and executeBatch()", "Open a connection for each row", "Call commit after every column"], 1, "Batch execution groups statements and can reduce database communication overhead."], ["JDBC", "A transfer moves money between two accounts. Both updates must succeed or neither should. What is required?", ["Auto-commit for each statement", "Disable auto-commit and commit/rollback a transaction", "Use two unrelated connections", "Use SELECT without a transaction"], 1, "A transaction provides atomicity; rollback if either update fails."], ["JDBC", "A query returns many rows and memory use is high. What should be configured or considered?", ["Fetch size and streaming/cursor behavior supported by the driver", "Set fetch size to Integer.MAX_VALUE always", "Convert all rows to strings first", "Disable ResultSet closing"], 0, "Fetch size can control retrieval batches, depending on driver and database behavior."], ["JDBC", "A connection is not returned to the pool after an exception. Which coding practice helps?", ["Close Connection, Statement, and ResultSet with try-with-resources", "Call System.gc()", "Keep the connection static forever", "Catch and ignore SQLException"], 0, "try-with-resources reliably closes JDBC resources, returning pooled connections."], ["JDBC", "A DAO method executes an UPDATE but does not know how many rows were affected. Which return value should it inspect?", ["ResultSet", "executeUpdate() row count", "getWarnings() only", "getMetaData()"], 1, "executeUpdate returns the affected-row count for INSERT, UPDATE, or DELETE."], ["JDBC", "A query must call a stored procedure with IN and OUT parameters. Which interface is intended?", ["PreparedStatement", "CallableStatement", "DatabaseMetaData", "RowSetMetaData"], 1, "CallableStatement supports stored procedure calls and registered OUT parameters."], ["JDBC", "A service method calls two DAO methods that must share one transaction. What is the key requirement?", ["Each DAO opens its own connection and commits", "Both operations participate in the same connection/transaction boundary", "Use different databases", "Disable rollback"], 1, "The same transaction context must cover both operations."], ["JDBC", "A ResultSet is positioned before the first row after executeQuery(). What should happen before reading columns?", ["Call next() and check its boolean result", "Call close()", "Call commit()", "Call getRow() until nonzero"], 0, "next() advances the cursor and indicates whether a row exists."], ["JDBC", "A connection pool reports many active connections and few idle ones. Which behavior is most likely to worsen the issue?", ["Keeping connections open during slow external API calls", "Closing resources promptly", "Using a bounded pool", "Setting sensible query timeouts"], 0, "Do not hold database connections while doing unrelated slow work."], ["Servlet", "A servlet stores a logged-in user's details in an instance field. Under concurrent requests, users sometimes see each other's data. Why?", ["Servlets are normally shared across request threads", "Each request creates a new servlet instance", "Instance fields are automatically session-scoped", "HTTP is single-threaded"], 0, "A servlet instance typically serves concurrent requests; request-specific data belongs in local variables or scoped storage."], ["Servlet", "A login flow must retain a user identity across multiple HTTP requests. Which mechanism is appropriate?", ["Request attribute only", "HttpSession", "ServletConfig", "ServletContext for each user"], 1, "HttpSession stores per-user state across requests, subject to secure session handling."], ["Servlet", "A servlet needs application-wide configuration initialized at deployment. Which object provides servlet-context-wide parameters?", ["HttpServletRequest", "ServletContext", "HttpSession", "Cookie"], 1, "ServletContext represents the web application and exposes context parameters/resources."], ["Servlet", "A user refreshes a page after a POST that created an order and accidentally submits it again. Which pattern helps prevent duplicate form resubmission?", ["POST-Redirect-GET", "GET-Forward-POST", "Basic authentication", "Servlet chaining"], 0, "Redirecting after a successful POST prevents a browser refresh from repeating that POST."], ["Servlet", "A controller forwards a request to a JSP while preserving request attributes. Which method is used?", ["response.sendRedirect()", "RequestDispatcher.forward()", "session.invalidate()", "response.encodeURL()"], 1, "forward transfers control server-side and keeps the same request/response objects."], ["Servlet", "A response has already been committed, and code attempts to sendRedirect(). What can happen?", ["Redirect always succeeds", "An IllegalStateException or inability to change the response", "The request becomes asynchronous", "The session is automatically renewed"], 1, "Headers/status cannot be changed after the response is committed."], ["Servlet", "A web application needs to prevent browsers from executing injected scripts from user-controlled content. Which output-handling practice is essential?", ["Store raw input and print it directly", "Contextually encode output and validate/sanitize where appropriate", "Disable sessions", "Use GET for all forms"], 1, "Context-aware output encoding is a primary defense against XSS."], ["Servlet", "A filter must apply authentication checks before protected servlet execution. Where does it fit?", ["Between the client request and target resource in the filter chain", "Only after JSP rendering", "Inside JDBC driver", "In web.xml as a database table"], 0, "Servlet filters can inspect or block requests before the target resource runs."], ["Spring Boot", "A Spring Boot application fails because two beans of the same interface are candidates for injection. What is a direct way to select one?", ["@Primary or @Qualifier", "@RestController on both", "@Transactional on the field", "@Autowired(required=false) always"], 0, "@Qualifier names the desired bean; @Primary establishes a default candidate."], ["Spring Boot", "A service method calls another @Transactional method on the same object, but the inner transaction settings are ignored. Why?", ["Spring proxies are commonly bypassed by self-invocation", "Transactions work only in controllers", "MySQL does not support transactions", "The method must be static"], 0, "Proxy-based transaction interception generally does not intercept self-invocation."], ["Spring Boot", "An API returns an entity containing a lazy relationship after the persistence session is closed. A serialization error occurs. What is a robust approach?", ["Expose DTOs and fetch required data within the transaction", "Make every relationship EAGER", "Disable Hibernate", "Return the EntityManager"], 0, "DTOs avoid leaking persistence models and allow deliberate fetching."], ["Spring Boot", "A controller needs to validate incoming JSON fields such as email and nonblank name. What combination is commonly used?", ["@Valid with Bean Validation constraints on the request DTO", "@Transactional on the DTO", "@Entity on every request", "@Primary on the controller"], 0, "Bean Validation annotations plus @Valid trigger request validation."], ["Spring Boot", "An API should return HTTP 404 when a requested resource does not exist. What is a clean Spring MVC approach?", ["Throw a domain-specific exception and map it with @ControllerAdvice", "Return HTTP 200 with the text 'not found'", "Call System.exit()", "Catch all exceptions and return an empty object"], 0, "Centralized exception handling can map domain failures to appropriate status codes."], ["Spring Boot", "A configuration value differs between dev and production. Which feature supports environment-specific configuration?", ["Spring profiles", "Java package names", "JDBC ResultSet", "Servlet cookies"], 0, "Profiles allow environment-specific beans and configuration properties."], ["Spring Boot", "A service method saves an entity and then throws a RuntimeException. With default Spring transaction rules, what normally happens?", ["The transaction rolls back", "The transaction always commits", "Only SELECT statements roll back", "The JVM exits"], 0, "By default, unchecked exceptions trigger rollback for Spring-managed transactions."], ["Spring Boot", "A developer adds @SpringBootApplication to the main class but component scanning misses a service in a sibling package. What should be checked first?", ["Package location relative to the main application class or explicit scan configuration", "MySQL column collation", "JVM heap only", "The servlet session timeout"], 0, "Default component scanning starts from the package of the application class and its descendants."], ["Spring Boot", "A REST endpoint receives a JSON body. Which annotation binds it to a Java DTO?", ["@RequestBody", "@PathVariable", "@RequestParam only", "@ResponseStatus"], 0, "@RequestBody reads and deserializes the HTTP request body."], ["Spring Boot", "An endpoint's identifier appears in /orders/123. Which annotation binds the path segment?", ["@RequestHeader", "@PathVariable", "@ModelAttribute only", "@CookieValue"], 1, "@PathVariable binds URI template variables."], ["Spring Boot", "A repository query returns duplicate parent records after joining a collection. What may help at query level?", ["SELECT DISTINCT where appropriate", "Disable transactions", "Use @Lob", "Change HTTP method to PUT"], 0, "A distinct query can eliminate duplicate root results, depending on query semantics."], ["Spring Boot", "A production API is slow and the team suspects repeated database reads for the same reference data. What should be done before adding caching?", ["Measure with tracing/profiling and inspect query patterns", "Cache every response forever", "Increase controller thread count only", "Remove database indexes"], 0, "Measure first; identify expensive repeated reads and define cache correctness requirements."], ["Spring Boot", "A Spring Boot app needs health and metrics endpoints for operations. Which project is commonly used?", ["Spring Boot Actuator", "Spring Batch only", "Spring Shell", "Spring WebFlux only"], 0, "Actuator provides operational endpoints such as health, metrics, and info."], ["Spring Boot", "An endpoint should return 201 Created after creating a resource and include its location. Which response style is suitable?", ["ResponseEntity.created(uri).body(dto)", "ResponseEntity.noContent().build() always", "return null", "throw IOException"], 0, "201 Created with a Location header communicates successful resource creation."], ["Spring Boot", "A developer places @Transactional on a private method and expects proxy-based transaction interception. What is the issue?", ["Private methods are generally not intercepted by Spring proxy-based transactions", "Private methods always create a new transaction", "Transactions require static methods", "The annotation works only on fields"], 0, "Proxy-based interception typically requires an externally invoked eligible method, commonly public."], ["Spring Boot", "A service injects a repository interface extending JpaRepository. How is its implementation typically provided?", ["Spring Data creates a runtime proxy implementation", "The interface must contain all SQL manually", "The JVM generates a servlet", "MySQL compiles Java source"], 0, "Spring Data creates repository proxy implementations from repository interfaces and metadata."], ["Spring Boot", "A REST API returns internal stack traces to clients on unexpected errors. What should be changed?", ["Use centralized exception handling and return safe error details; log diagnostics server-side", "Expose the full stack trace for debugging", "Disable logging", "Return database credentials"], 0, "Clients should receive controlled error responses; sensitive diagnostics stay in server logs."], ["Spring Boot", "A service uses @Async but calls the annotated method from another method in the same bean and sees synchronous behavior. What is the likely cause?", ["Self-invocation bypasses the async proxy", "@Async works only with JDBC", "The method must be final", "Async requires a JSP"], 0, "Like transactions, proxy-based async behavior is not applied to self-invocation."], ["Spring Boot", "A configuration class needs to bind a group of related properties with type safety. Which option is suitable?", ["@ConfigurationProperties", "@RequestBody", "@ResponseBody", "@GeneratedValue"], 0, "@ConfigurationProperties binds structured external configuration to a typed class."], ["Spring Boot", "An API must avoid exposing passwords when serializing a user entity. What is the strongest design choice?", ["Return a response DTO that omits sensitive fields", "Rename password to pass", "Use @Autowired on password", "Base64-encode password"], 0, "Explicit response DTOs prevent accidental exposure of sensitive entity fields."], ["Microservices", "An order service must coordinate inventory and payment across independent databases. A distributed ACID transaction is unavailable. Which pattern is commonly used?", ["Saga with compensating actions", "One giant synchronized method", "Servlet forward", "HashMap locking"], 0, "Saga coordinates local transactions and compensations for eventual consistency."], ["Microservices", "A downstream payment service is intermittently slow. The caller's threads become exhausted while waiting. Which resilience control directly limits waiting time?", ["Timeout", "Entity graph", "JSP include", "SQL alias"], 0, "Timeouts bound resource occupancy and prevent indefinite waiting."], ["Microservices", "A service repeatedly calls an unhealthy dependency, increasing its load. Which pattern can stop calls temporarily?", ["Circuit breaker", "Builder", "DAO", "Singleton"], 0, "A circuit breaker opens after failures and allows recovery checks later."], ["Microservices", "A client retries a payment request after a network timeout, but the first request may already have succeeded. How should the API prevent duplicate charges?", ["Idempotency key with server-side deduplication", "Randomize the amount", "Use GET for payment", "Disable all retries permanently"], 0, "An idempotency key lets the server recognize and safely replay a logical operation."], ["Microservices", "A service needs to discover changing instances of another service in an orchestrated environment. What is a common approach?", ["Service discovery or platform DNS", "Hard-code one pod IP forever", "Store IP in a JSP", "Use Java serialization"], 0, "Dynamic discovery avoids coupling clients to ephemeral instance addresses."], ["Microservices", "A team wants to trace one request across API gateway, order, and payment services. What should be propagated?", ["Correlation/trace context such as trace ID", "Only the user's password", "Database auto-increment ID as the only signal", "JVM process ID"], 0, "Distributed tracing propagates trace context across service boundaries."], ["Microservices", "An event is published to a broker after a database update. A crash between commit and publish can lose the event. Which pattern addresses this dual-write problem?", ["Transactional outbox", "Singleton", "Round-robin DNS", "Lazy loading"], 0, "The outbox stores the event in the same database transaction; a relay publishes it later."], ["Microservices", "A consumer receives the same message more than once. What design assumption is safest?", ["At-least-once delivery; make processing idempotent", "Messages are guaranteed exactly once end-to-end", "Never acknowledge messages", "Delete the consumer database"], 0, "Most broker workflows require idempotent consumers because redelivery can occur."], ["Microservices", "A service has its own database and another service directly queries its tables. What architectural problem does this create?", ["Tight coupling and broken data ownership", "Improved service autonomy", "Automatic schema compatibility", "Guaranteed consistency"], 0, "Services should own their data and expose contracts rather than share internal tables."], ["Microservices", "An API gateway is becoming a single bottleneck and failure point. Which operational design helps?", ["Run redundant gateway instances with health checks and scaling", "Use one large gateway process forever", "Remove all timeouts", "Route every request through a developer laptop"], 0, "Redundancy, health checks, and scaling reduce gateway single points of failure."], ["Microservices", "A consumer needs to handle events in order for each account, while allowing parallelism across accounts. What broker strategy may help?", ["Partition by account key", "Send every event to one global consumer thread", "Randomly partition every message", "Disable message keys"], 0, "Key-based partitioning can preserve per-key order while distributing different keys."], ["Microservices", "A new service version changes a response field used by older clients. What practice reduces breaking changes?", ["Backward-compatible API evolution and contract testing", "Rename fields without notice", "Deploy all clients at once as a requirement", "Remove version documentation"], 0, "Compatibility and consumer/provider contract tests catch breaking changes."], ["Microservices", "A service needs authentication and authorization across APIs. What is a common token-based approach?", ["OAuth 2.0 access tokens, often JWTs, with validation and authorization checks", "Trust any request with an X-User header", "Encrypt the URL only", "Use a shared hard-coded admin password"], 0, "Validate issuer, audience, signature, expiry, and required scopes/roles."], ["Microservices", "A Kubernetes-hosted service starts accepting traffic before it has loaded required configuration. Which probe is intended to indicate whether it is ready for traffic?", ["Readiness probe", "Liveness probe only", "Startup log level", "Node selector"], 0, "Readiness determines whether an instance should receive traffic."], ["Microservices", "A container repeatedly restarts because its process is deadlocked. Which probe is designed to detect whether it should be restarted?", ["Liveness probe", "Readiness probe only", "Service account", "Ingress path"], 0, "Liveness indicates whether the container should be restarted; readiness controls traffic."], ["Microservices", "A distributed workflow needs eventual consistency and users may temporarily see stale order status. What should the API and UI do?", ["Model pending/intermediate states and communicate eventual completion", "Pretend all writes are instantly globally consistent", "Retry forever without status", "Expose database locks"], 0, "Explicit workflow states make eventual consistency understandable and manageable."], ["Microservices", "A service's logs are spread across many containers and instances. What logging practice improves investigation?", ["Structured logs with timestamp, service, correlation/trace ID, and request context", "Unstructured println only", "Log secrets for correlation", "Use different time zones per instance"], 0, "Consistent structured logs and correlation IDs make cross-service diagnosis practical."], ["Microservices", "A downstream dependency has a limited capacity. What helps prevent one caller from consuming all its resources?", ["Bulkhead isolation and concurrency limits", "Unlimited retries", "Disable circuit breakers", "Increase payload size"], 0, "Bulkheads isolate resource pools and limit concurrent calls."], ["Microservices", "A team plans to split a monolith into services. Which boundary is a better starting point?", ["A cohesive business capability with clear ownership and data boundaries", "One service per Java class", "One service per database column", "Split randomly by developer preference"], 0, "Business capability boundaries reduce chatty calls and preserve cohesion."], ["Microservices", "A consumer schema evolves and new optional fields are added to events. What should consumers generally do?", ["Tolerate unknown optional fields and use schema/version compatibility rules", "Fail on every unknown field", "Assume event order across all partitions", "Deserialize every event as a Java object from another service"], 0, "Robust schema evolution supports compatibility between independently deployed producers and consumers."], ["MySQL", "A query filters orders by customer_id and created_at and is slow. What should you inspect first?", ["EXPLAIN plan and existing indexes", "Add an index to every column", "Replace InnoDB with MEMORY", "Increase VARCHAR length"], 0, "EXPLAIN reveals access paths; choose a composite index based on predicates and workload."], ["MySQL", "A table has frequent updates and needs transactions and foreign keys. Which MySQL engine is generally appropriate?", ["InnoDB", "MyISAM", "CSV", "MEMORY"], 0, "InnoDB supports transactions, row-level locking, and foreign keys."], ["MySQL", "A transaction reads a row and then updates it only if its status is still PENDING. Which SQL approach can avoid a race?", ["Conditional UPDATE ... WHERE status='PENDING' and check affected rows", "SELECT then wait five minutes then update unconditionally", "Use ORDER BY only", "Disable constraints"], 0, "A conditional atomic update ensures only one competing request changes the pending row."], ["MySQL", "Two transactions update rows in opposite order and deadlock. What is a practical mitigation?", ["Access rows in a consistent order and retry deadlock victims safely", "Disable all indexes", "Never use transactions", "Set every column to TEXT"], 0, "Consistent lock ordering reduces deadlocks; applications should handle retryable deadlock errors."], ["MySQL", "A column stores phone numbers that may contain leading zeros and plus signs. Which type is usually better?", ["VARCHAR", "INT", "FLOAT", "BOOLEAN"], 0, "Phone numbers are identifiers, not quantities; string storage preserves formatting."], ["MySQL", "A report groups sales by customer and sums amount. Which SQL clause filters groups after aggregation?", ["HAVING", "WHERE only", "ORDER BY", "LIMIT"], 0, "HAVING filters aggregated groups; WHERE filters rows before grouping."], ["MySQL", "A query uses SELECT * on a table with large BLOB columns, but the screen needs only id and status. What is preferable?", ["Select only required columns", "Always select *", "Convert BLOBs to INT", "Remove the WHERE clause"], 0, "Selecting needed columns reduces I/O, transfer size, and unnecessary materialization."], ["MySQL", "A table's primary key is an auto-increment integer. Which property does a primary key guarantee?", ["Uniqueness and NOT NULL", "Alphabetical ordering", "Encryption", "No index is created"], 0, "A primary key uniquely identifies each row and is indexed."], ["MySQL", "A developer uses WHERE DATE(created_at) = '2026-12-01' and the index on created_at is not used efficiently. What rewrite can help?", ["Use a range: created_at >= start AND created_at < next_day", "Cast created_at to TEXT", "Remove the date filter", "Use HAVING without GROUP BY"], 0, "A sargable range predicate can allow an index range scan."], ["MySQL", "An application concatenates user input into SQL. Which defense should be used?", ["Prepared statements with bound parameters", "Escape quotes manually only", "Hide the SQL in a stored procedure but concatenate there", "Grant the app root privileges"], 0, "Parameterized queries separate data from SQL syntax."], ["MySQL", "A table has an index on (status, created_at). Which query is most likely to benefit from the leftmost-prefix rule?", ["WHERE status = 'OPEN' AND created_at >= ?", "WHERE created_at >= ? only", "WHERE amount > ? only", "WHERE customer_name LIKE '%x'"], 0, "A composite index can be used from its leading column; later-column-only filters may not use it effectively."], ["MySQL", "A production schema migration adds a NOT NULL column to a large table. What should be assessed before deployment?", ["Default/backfill strategy, lock and table-rebuild impact, and rollout compatibility", "Only the column name", "Whether the developer's laptop has enough RAM", "The CSS framework version"], 0, "Large schema changes can lock or rebuild tables; use an operationally safe migration plan."], ["MySQL", "A query joins orders to customers and returns too many rows because the join key is not unique on the customer side. What should be checked?", ["Data model cardinality and uniqueness constraints on the join key", "Increase SQL timeout only", "Add LIMIT 1 blindly", "Change INNER JOIN to CROSS JOIN"], 0, "Unexpected row multiplication often indicates incorrect join cardinality or missing uniqueness."], ["MySQL", "An application needs to store timestamps consistently across services in different time zones. What is a sound convention?", ["Store instants in UTC and convert for display", "Store local server time without zone context", "Store timestamps as formatted words", "Use each service's local time zone"], 0, "UTC storage avoids ambiguity; convert to the user's zone at presentation boundaries."], ["MySQL", "A report query scans millions of rows despite a selective filter. Which combination is a sensible tuning workflow?", ["Inspect EXPLAIN, verify predicate/index fit, and measure with realistic data", "Add random indexes until it is fast", "Disable the optimizer", "Cache incorrect results"], 0, "Use the execution plan and workload measurements to make targeted index/query changes."]];
+const MAX_VIOLATIONS = 3;
+const EXAM_DURATION_SECONDS = 60 * 60;
+const AUTOSAVE_KEY = 'mcq_exam_autosave_v1';
+let examStarted = false;
+let examSubmitted = false;
+let violations = 0;
+let violationLog = [];
+let remainingSeconds = EXAM_DURATION_SECONDS;
+let timerInterval = null;
+let wasFullscreen = false;
+let isModalOpen = false;
+let lastViolationAt = 0;
+let suppressSecurityUntil = 0;
+let blurTimer = null;
+
+const quiz = document.getElementById('quiz');
+questions.forEach((q, i) => {
+  const card = document.createElement('section'); card.className = 'card'; card.id = 'q' + i;
+  const head = document.createElement('div'); head.className = 'qhead';
+  head.innerHTML = `<span class="number">Question ${i + 1}</span><span class="topic">${q[0]}</span>`;
+  const title = document.createElement('p'); title.className = 'question'; title.textContent = q[1]; card.append(head, title);
+  q[2].forEach((opt, j) => {
+    const label = document.createElement('label'); label.className = 'option';
+    label.innerHTML = `<input type="radio" name="q${i}" value="${j}"><span><b>${String.fromCharCode(65 + j)}.</b> ${escapeHtml(opt)}</span>`;
+    label.querySelector('input').addEventListener('change', () => updateProgress(true)); card.append(label);
+  });
+  const fb = document.createElement('div'); fb.className = 'feedback'; fb.id = 'fb' + i; card.append(fb); quiz.append(card);
+});
+
+function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function getFullscreenElement() { return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null; }
+
+async function requestFullscreenSafe() {
+  const el = document.documentElement;
+  const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+  if (!fn) { updateFullscreenChip(); return false; }
+  try {
+    await fn.call(el);
+    wasFullscreen = true;
+    updateFullscreenChip();
+    return true;
+  } catch (e) {
+    updateFullscreenChip();
+    return false;
+  }
+}
+
+async function exitFullscreenSafe() {
+  const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+  if (getFullscreenElement() && exitFn) {
+    try { await exitFn.call(document); } catch (e) {}
+  }
+}
+
+function updateFullscreenChip() {
+  const chip = document.getElementById('fs-chip');
+  const supported = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || document.documentElement.msRequestFullscreen);
+  if (examStarted && !examSubmitted && supported && !getFullscreenElement()) chip.classList.remove('hidden');
+  else chip.classList.add('hidden');
+}
+
+function enterFullscreenManual() {
+  suppressSecurityUntil = Date.now() + 800;
+  requestFullscreenSafe();
+}
+
+function updateViolationBadge() {
+  const badge = document.getElementById('violation-badge');
+  badge.textContent = `Violations: ${violations} / ${MAX_VIOLATIONS}`;
+  badge.className = 'sec-pill' + (violations >= MAX_VIOLATIONS ? ' danger' : violations > 0 ? ' warn' : '');
+}
+
+let lastSummary = null;
+
+function formatTimer(secs) {
+  const s = Math.max(0, Math.floor(secs));
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+function updateTimerBadge() {
+  const el = document.getElementById('timer-badge');
+  if (!el) return;
+  el.textContent = `Time: ${formatTimer(remainingSeconds)}`;
+  el.className = 'timer-pill' + (remainingSeconds <= 60 ? ' danger' : remainingSeconds <= 300 ? ' warn' : '');
+}
+
+function stopExamTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function startExamTimer() {
+  stopExamTimer();
+  updateTimerBadge();
+  timerInterval = setInterval(() => {
+    if (!examStarted || examSubmitted) { stopExamTimer(); return; }
+    remainingSeconds = Math.max(0, remainingSeconds - 1);
+    updateTimerBadge();
+    if (remainingSeconds % 5 === 0) saveExamState(false);
+    if (remainingSeconds <= 0) {
+      stopExamTimer();
+      submitQuiz('timeout');
+    }
+  }, 1000);
+}
+
+function collectAnswersMap() {
+  const answers = {};
+  for (let i = 0; i < questions.length; i++) {
+    const sel = document.querySelector(`input[name=q${i}]:checked`);
+    if (sel) answers[i] = Number(sel.value);
+  }
+  return answers;
+}
+
+function saveExamState(showTime = true) {
+  if (!examStarted || examSubmitted) return;
+  try {
+    const payload = {
+      examStarted: true,
+      examSubmitted: false,
+      answers: collectAnswersMap(),
+      remainingSeconds,
+      violations,
+      violationLog,
+      savedAt: Date.now()
+    };
+    localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(payload));
+    const badge = document.getElementById('autosave-badge');
+    if (badge && showTime) {
+      const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      badge.textContent = `Auto-saved ${t}`;
+    }
+  } catch (e) {}
+}
+
+function loadSavedExamState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || 'null');
+    if (raw && raw.examStarted && !raw.examSubmitted && Number(raw.remainingSeconds) > 0) return raw;
+  } catch (e) {}
+  return null;
+}
+
+function clearSavedExamState() {
+  try { localStorage.removeItem(AUTOSAVE_KEY); } catch (e) {}
+}
+
+function checkSavedExamPrompt() {
+  const saved = loadSavedExamState();
+  const box = document.getElementById('resume-box');
+  const startBtn = document.getElementById('start-fresh-btn');
+  if (!box || !startBtn) return;
+  if (saved) {
+    const count = Object.keys(saved.answers || {}).length;
+    document.getElementById('resume-info').innerHTML = `<b>Saved Exam Progress Found:</b> ${count} / ${questions.length} answered • <b>${formatTimer(saved.remainingSeconds)}</b> remaining • Violations: ${saved.violations || 0}/${MAX_VIOLATIONS}.`;
+    box.classList.remove('hidden');
+    startBtn.classList.add('hidden');
+  } else {
+    box.classList.add('hidden');
+    startBtn.classList.remove('hidden');
+  }
+}
+
+async function startExam(resumeSaved = false) {
+  suppressSecurityUntil = Date.now() + 900;
+  examStarted = true;
+  examSubmitted = false;
+  lastSummary = null;
+  wasFullscreen = false;
+  isModalOpen = false;
+
+  document.querySelectorAll('input[type=radio]').forEach(x => { x.checked = false; x.disabled = false; });
+  document.querySelectorAll('.option').forEach(x => x.classList.remove('correct', 'wrong'));
+  document.querySelectorAll('.feedback').forEach(x => { x.className = 'feedback'; x.innerHTML = ''; });
+  document.getElementById('result').style.display = 'none';
+
+  const saved = resumeSaved ? loadSavedExamState() : null;
+  if (saved) {
+    violations = Number(saved.violations || 0);
+    violationLog = Array.isArray(saved.violationLog) ? saved.violationLog : [];
+    remainingSeconds = Number(saved.remainingSeconds || EXAM_DURATION_SECONDS);
+    const ans = saved.answers || {};
+    Object.keys(ans).forEach(k => {
+      const radio = document.querySelector(`#q${k} input[value="${ans[k]}"]`);
+      if (radio) radio.checked = true;
+    });
+  } else {
+    clearSavedExamState();
+    violations = 0;
+    violationLog = [];
+    remainingSeconds = EXAM_DURATION_SECONDS;
+  }
+
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('exam-area').classList.remove('hidden');
+  document.getElementById('toolbar-actions').classList.remove('hidden');
+  updateViolationBadge();
+  updateProgress(true);
+  startExamTimer();
+  await requestFullscreenSafe();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+checkSavedExamPrompt();
+
+function recordViolation(title, detail) {
+  if (!examStarted || examSubmitted) return;
+  const now = Date.now();
+  if (now < suppressSecurityUntil || now - lastViolationAt < 800) return;
+  lastViolationAt = now;
+
+  violations += 1;
+  const remaining = Math.max(0, MAX_VIOLATIONS - violations);
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  violationLog.push({ count: violations, title, detail, time });
+  updateViolationBadge();
+  saveExamState(false);
+
+  if (violations >= MAX_VIOLATIONS) {
+    closeWarningModal();
+    submitQuiz('violations');
+    return;
+  }
+  showWarningModal(title, detail, violations, remaining);
+}
+
+function showWarningModal(title, detail, count, remaining) {
+  isModalOpen = true;
+  document.getElementById('warn-title').textContent = title;
+  document.getElementById('warn-detail').textContent = detail;
+  document.getElementById('warn-count').textContent = `${count} / ${MAX_VIOLATIONS}`;
+  document.getElementById('warn-remaining').textContent = String(remaining);
+  document.getElementById('warn-note').textContent = `Remaining attempts: ${remaining}. Reaching ${MAX_VIOLATIONS} violations will automatically submit your exam.`;
+  const resumeBtn = document.getElementById('warn-resume-btn');
+  const fsSupported = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || document.documentElement.msRequestFullscreen);
+  resumeBtn.textContent = (fsSupported && !getFullscreenElement()) ? 'Re-enter Full-Screen & Resume' : 'Acknowledge & Resume';
+  document.getElementById('warning-modal').classList.remove('hidden');
+}
+
+function closeWarningModal() {
+  document.getElementById('warning-modal').classList.add('hidden');
+  isModalOpen = false;
+}
+
+async function resumeFromWarning() {
+  suppressSecurityUntil = Date.now() + 900;
+  closeWarningModal();
+  if (!getFullscreenElement()) await requestFullscreenSafe();
+  updateFullscreenChip();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (examStarted && !examSubmitted && document.visibilityState === 'hidden') {
+    if (blurTimer) { clearTimeout(blurTimer); blurTimer = null; }
+    recordViolation('Tab Switch Detected', 'You switched to another browser tab or minimized the browser.');
+  }
+});
+
+window.addEventListener('blur', () => {
+  if (!examStarted || examSubmitted || isModalOpen) return;
+  if (blurTimer) clearTimeout(blurTimer);
+  blurTimer = setTimeout(() => {
+    blurTimer = null;
+    if (examStarted && !examSubmitted && !isModalOpen && !document.hidden && !document.hasFocus()) {
+      recordViolation('Window Focus Lost', 'The exam window lost focus to another application or popup.');
+    }
+  }, 90);
+});
+
+['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach(evt => {
+  document.addEventListener(evt, () => {
+    const fsEl = getFullscreenElement();
+    updateFullscreenChip();
+    if (fsEl) {
+      wasFullscreen = true;
+    } else if (wasFullscreen && examStarted && !examSubmitted) {
+      wasFullscreen = false;
+      recordViolation('Exited Full-Screen', 'You exited full-screen mode during an active exam.');
+    }
+  });
+});
+
+function updateProgress(shouldSave = false) {
+  const n = questions.filter((q, i) => document.querySelector(`input[name=q${i}]:checked`)).length;
+  document.getElementById('count').textContent = `${n} / 100 answered`;
+  document.getElementById('bar').style.width = n + '%';
+  if (shouldSave) saveExamState(true);
+}
+
+function jumpNextUnanswered() {
+  for (let i = 0; i < questions.length; i++) {
+    if (!document.querySelector(`input[name=q${i}]:checked`)) {
+      document.getElementById('q' + i).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+  }
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function submitQuiz(autoReason = false) {
+  if (examSubmitted) return;
+  examSubmitted = true;
+  stopExamTimer();
+  clearSavedExamState();
+  if (blurTimer) { clearTimeout(blurTimer); blurTimer = null; }
+  closeWarningModal();
+  closeResetConfirm();
+  updateFullscreenChip();
+  exitFullscreenSafe();
+  document.getElementById('toolbar-actions').classList.add('hidden');
+  const saveBadge = document.getElementById('autosave-badge');
+  if (saveBadge) saveBadge.textContent = 'Submitted';
+
+  let score = 0, answered = 0, wrongCount = 0, unansweredCount = 0;
+  const items = [];
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name=q${i}]:checked`);
+    const labels = document.querySelectorAll(`#q${i} .option`);
+    const fb = document.getElementById('fb' + i);
+    labels.forEach((l, j) => { l.classList.remove('correct', 'wrong'); if (j === q[3]) l.classList.add('correct'); });
+    const selectedIdx = selected ? Number(selected.value) : null;
+    const isRight = selectedIdx !== null && selectedIdx === q[3];
+    if (selectedIdx !== null) {
+      answered++;
+      if (isRight) score++;
+      else { wrongCount++; labels[selectedIdx].classList.add('wrong'); }
+    } else {
+      unansweredCount++;
+    }
+    items.push({
+      num: i + 1,
+      topic: q[0],
+      question: q[1],
+      selectedIdx,
+      selectedText: selectedIdx !== null ? `${String.fromCharCode(65 + selectedIdx)}. ${q[2][selectedIdx]}` : 'Not answered',
+      correctText: `${String.fromCharCode(65 + q[3])}. ${q[2][q[3]]}`,
+      explanation: q[4],
+      isRight
+    });
+    fb.className = 'feedback show ' + (isRight ? 'good' : 'bad');
+    fb.innerHTML = `<b>${selectedIdx !== null ? (isRight ? 'Correct' : 'Incorrect') : 'Not answered'}.</b> Correct answer: <b>${String.fromCharCode(65 + q[3])}. ${escapeHtml(q[2][q[3]])}</b><br>${escapeHtml(q[4])}`;
+    q[2].forEach((_, j) => document.querySelector(`#q${i} input[value="${j}"]`).disabled = true);
+  });
+
+  const pct = Math.round(score / questions.length * 100);
+  const elapsedSeconds = Math.max(0, EXAM_DURATION_SECONDS - remainingSeconds);
+  const autoSubmitted = Boolean(autoReason);
+  lastSummary = { score, answered, wrongCount, unansweredCount, pct, autoReason, autoSubmitted, elapsedSeconds, items, violations, violationLog: [...violationLog] };
+
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  const autoHtml = autoReason === 'timeout'
+    ? `<div class="auto-banner">Exam Auto-Submitted: 60-minute time limit expired.</div>`
+    : autoSubmitted
+    ? `<div class="auto-banner">Exam Auto-Submitted: Maximum security violation limit (${MAX_VIOLATIONS}/${MAX_VIOLATIONS}) was reached.</div>`
+    : '';
+  const logHtml = violationLog.length
+    ? `<div class="vlog"><b>Security Log (${violationLog.length}/${MAX_VIOLATIONS}):</b><ul>${violationLog.map(v => `<li>#${v.count} [${escapeHtml(v.time)}] <b>${escapeHtml(v.title)}</b> — ${escapeHtml(v.detail)}</li>`).join('')}</ul></div>`
+    : `<div class="vlog"><b>Security Log:</b> No violations recorded (0/${MAX_VIOLATIONS}).</div>`;
+
+  result.innerHTML = `${autoHtml}<h2>Your Result</h2><div class="score">${score} / ${questions.length} (${pct}%)</div>
+<p>${pct >= 80 ? 'Strong performance. Review the explanations for any missed questions.' : pct >= 60 ? 'Good foundation. Focus on the topics where you missed questions.' : 'Use the explanations to revise the fundamentals, then retake the assessment.'}</p>
+<div class="summary-grid">
+<div class="sum-box ok"><span class="num">${score}</span><span class="lbl">Right Answers</span></div>
+<div class="sum-box bad"><span class="num">${wrongCount}</span><span class="lbl">Wrong Answers</span></div>
+<div class="sum-box"><span class="num">${unansweredCount}</span><span class="lbl">Unanswered</span></div>
+<div class="sum-box"><span class="num">${formatTimer(elapsedSeconds)}</span><span class="lbl">Time Taken</span></div>
+<div class="sum-box"><span class="num">${violations} / ${MAX_VIOLATIONS}</span><span class="lbl">Violations</span></div>
+</div>
+<div class="share-box">
+<h3>Download PDF &amp; Send Result via Gmail</h3>
+<p>Download your complete Right &amp; Wrong Question/Answer report in PDF format and send it to your Gmail ID.</p>
+<div class="share-row">
+<input type="email" id="share-email" placeholder="Enter your Gmail ID (e.g. student@gmail.com)" autocomplete="email" oninput="toggleGmailSelector()" onkeydown="if(event.key==='Enter'){event.preventDefault();downloadPdfAndSendMail();}">
+<select id="mail-provider" aria-label="Gmail delivery mode">
+<option value="gmail-auto">Gmail (Auto-Send)</option>
+<option value="gmail-compose">Gmail (Compose)</option>
+</select>
+</div>
+<div class="share-actions">
+<button type="button" class="primary" id="send-mail-btn" onclick="downloadPdfAndSendMail()">Download PDF &amp; Send Mail</button>
+<button type="button" class="secondary" onclick="downloadPdfReport()">Download PDF Only</button>
+</div>
+<div id="share-status" class="share-status"></div>
+</div>
+${logHtml}
+<div class="result-actions"><button type="button" class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Review from top</button><button type="button" class="primary" onclick="confirmResetQuiz()">Retake Exam</button></div>`;
+  toggleGmailSelector();
+  result.scrollIntoView({ behavior: autoSubmitted ? 'auto' : 'smooth' });
+}
+
+function validateShareEmail() {
+  const input = document.getElementById('share-email');
+  const email = (input ? input.value : '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setShareStatus('Please enter a valid mail ID before sending.', false);
+    if (input) input.focus();
+    return null;
+  }
+  return email;
+}
+
+function setShareStatus(msg, level) {
+  const el = document.getElementById('share-status');
+  if (!el) return;
+  const cls = level === true || level === 'ok' ? 'ok' : level === 'warn' ? 'warn' : 'err';
+  el.textContent = msg;
+  el.className = 'share-status show ' + cls;
+}
+
+function isGmailAddress(email) {
+  return /@(gmail\.com|googlemail\.com)$/i.test(String(email || '').trim());
+}
+
+function toggleGmailSelector() {
+  const input = document.getElementById('share-email');
+  const sel = document.getElementById('mail-provider');
+  if (!sel) return;
+  const val = (input ? input.value : '').trim();
+  const show = val === '' || isGmailAddress(val);
+  if (show) sel.classList.remove('hidden');
+  else sel.classList.add('hidden');
+}
+
+function sanitizePdfText(str) {
+  return String(str || '')
+    .replace(/[\u2014\u2013]/g, '-')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\u2022/g, '*')
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+}
+
+function approxCharWidth(ch, fontSize, isBold) {
+  const narrow = 'ilIjtfr1.,:;\'|! ';
+  const wide = 'mwMWGOQD@%';
+  const factor = narrow.includes(ch) ? 0.34 : wide.includes(ch) ? 0.78 : (ch >= 'A' && ch <= 'Z' ? 0.64 : 0.53);
+  return fontSize * factor * (isBold ? 1.06 : 1);
+}
+
+function wrapPdfLines(text, maxWidth, fontSize, isBold) {
+  const clean = String(text || '')
+    .replace(/[\u2014\u2013]/g, '-')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\u2022/g, '*')
+    .replace(/[^\x20-\x7E]/g, ' ');
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (!words.length) return [''];
+  const lines = [];
+  let current = '';
+  for (const word of words) {
+    const candidate = current ? current + ' ' + word : word;
+    let w = 0;
+    for (let i = 0; i < candidate.length; i++) w += approxCharWidth(candidate[i], fontSize, isBold);
+    if (w <= maxWidth || !current) {
+      current = candidate;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function generateExamPdfBytes(email) {
+  const s = lastSummary;
+  const pageW = 595.28;
+  const pageH = 841.89;
+  const marginX = 42;
+  const contentW = pageW - marginX * 2;
+  const topY = pageH - 48;
+  const bottomY = 48;
+
+  const pages = [];
+  let cmds = [];
+  let y = topY;
+
+  function newPage() {
+    if (cmds.length) pages.push(cmds);
+    cmds = [];
+    y = topY;
+  }
+
+  function ensureSpace(h) {
+    if (y - h < bottomY) newPage();
+  }
+
+  function drawRect(x, ry, w, h, rgb) {
+    cmds.push(`${rgb[0]} ${rgb[1]} ${rgb[2]} rg ${x.toFixed(2)} ${ry.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+  }
+
+  function drawLine(x1, y1, x2, y2, rgb) {
+    cmds.push(`${rgb[0]} ${rgb[1]} ${rgb[2]} RG 0.7 w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
+  }
+
+  function drawText(text, x, ty, fontSize, isBold, rgb) {
+    const font = isBold ? 'F2' : 'F1';
+    cmds.push(`BT /${font} ${fontSize} Tf ${rgb[0]} ${rgb[1]} ${rgb[2]} rg 1 0 0 1 ${x.toFixed(2)} ${ty.toFixed(2)} Tm (${sanitizePdfText(text)}) Tj ET`);
+  }
+
+  function writeParagraph(text, x, fontSize, lineH, isBold, rgb, maxW) {
+    const wrapped = wrapPdfLines(text, maxW, fontSize, isBold);
+    for (const line of wrapped) {
+      ensureSpace(lineH);
+      drawText(line, x, y, fontSize, isBold, rgb);
+      y -= lineH;
+    }
+  }
+
+  // Header Banner
+  drawRect(marginX, y - 54, contentW, 62, [0.08, 0.13, 0.24]);
+  drawText('Java Backend & Microservices - 100 MCQs', marginX + 14, y - 16, 15, true, [1, 1, 1]);
+  drawText('Exam Result & Question-Answer Report', marginX + 14, y - 34, 10.5, false, [0.85, 0.90, 1]);
+  y -= 72;
+
+  // Summary Box
+  drawRect(marginX, y - 82, contentW, 82, [0.95, 0.97, 0.99]);
+  drawText(`Student Mail ID: ${email || 'Not provided'}`, marginX + 12, y - 18, 10.5, true, [0.09, 0.13, 0.20]);
+  drawText(`Generated: ${new Date().toLocaleString()}   |   Time Taken: ${formatTimer(s.elapsedSeconds)}`, marginX + 12, y - 34, 9.5, false, [0.30, 0.35, 0.46]);
+  drawText(`Score: ${s.score} / ${s.items.length} (${s.pct}%)   |   Right: ${s.score}   |   Wrong: ${s.wrongCount}   |   Unanswered: ${s.unansweredCount}`, marginX + 12, y - 52, 10.5, true, [0.14, 0.32, 0.64]);
+  drawText(`Security Violations: ${s.violations} / ${MAX_VIOLATIONS}${s.autoReason === 'timeout' ? ' (AUTO-SUBMITTED: TIME UP)' : s.autoSubmitted ? ' (AUTO-SUBMITTED)' : ''}`, marginX + 12, y - 69, 9.5, true, s.violations > 0 ? [0.78, 0.20, 0.20] : [0.08, 0.50, 0.29]);
+  y -= 100;
+
+  // Security Log
+  if (s.violationLog.length) {
+    ensureSpace(32);
+    drawText('Security Violation Log', marginX, y, 12, true, [0.78, 0.20, 0.20]);
+    y -= 16;
+    for (const v of s.violationLog) {
+      writeParagraph(`#${v.count} [${v.time}] ${v.title} - ${v.detail}`, marginX + 8, 9.5, 13, false, [0.25, 0.30, 0.40], contentW - 8);
+    }
+    y -= 8;
+  }
+
+  const wrongItems = s.items.filter(x => !x.isRight);
+  const rightItems = s.items.filter(x => x.isRight);
+
+  // Wrong & Unanswered Questions Section
+  ensureSpace(36);
+  drawLine(marginX, y + 6, marginX + contentW, y + 6, [0.85, 0.88, 0.94]);
+  drawText(`WRONG & UNANSWERED QUESTIONS (${wrongItems.length})`, marginX, y - 10, 12, true, [0.78, 0.20, 0.20]);
+  y -= 26;
+  if (!wrongItems.length) {
+    writeParagraph('No wrong or unanswered questions. All answers are right!', marginX, 10, 14, false, [0.08, 0.50, 0.29], contentW);
+    y -= 6;
+  } else {
+    for (const it of wrongItems) {
+      const status = it.selectedIdx === null ? 'UNANSWERED' : 'WRONG';
+      ensureSpace(44);
+      writeParagraph(`Q${it.num} [${status}] (${it.topic}): ${it.question}`, marginX, 10, 13.5, true, [0.10, 0.14, 0.22], contentW);
+      writeParagraph(`Your Answer: ${it.selectedText}`, marginX + 10, 9.5, 13, false, [0.75, 0.20, 0.20], contentW - 10);
+      writeParagraph(`Correct Answer: ${it.correctText}`, marginX + 10, 9.5, 13, true, [0.08, 0.48, 0.28], contentW - 10);
+      writeParagraph(`Note: ${it.explanation}`, marginX + 10, 9, 12, false, [0.35, 0.40, 0.50], contentW - 10);
+      y -= 6;
+    }
+  }
+
+  // Right Questions Section
+  ensureSpace(36);
+  drawLine(marginX, y + 6, marginX + contentW, y + 6, [0.85, 0.88, 0.94]);
+  drawText(`RIGHT QUESTIONS (${rightItems.length})`, marginX, y - 10, 12, true, [0.08, 0.50, 0.29]);
+  y -= 26;
+  if (!rightItems.length) {
+    writeParagraph('No right answers recorded.', marginX, 10, 14, false, [0.40, 0.45, 0.55], contentW);
+  } else {
+    for (const it of rightItems) {
+      ensureSpace(30);
+      writeParagraph(`Q${it.num} [RIGHT] (${it.topic}): ${it.question}`, marginX, 10, 13.5, true, [0.10, 0.14, 0.22], contentW);
+      writeParagraph(`Your Answer (Correct): ${it.correctText}`, marginX + 10, 9.5, 13, false, [0.08, 0.48, 0.28], contentW - 10);
+      y -= 5;
+    }
+  }
+
+  if (cmds.length) pages.push(cmds);
+
+  // Add page numbers & assemble PDF objects
+  const totalPages = pages.length;
+  const objects = [];
+  function addObj(body) {
+    objects.push(body);
+    return objects.length;
+  }
+
+  const fontRegularId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const pagesId = addObj(''); // placeholder
+  const pageIds = [];
+
+  for (let p = 0; p < totalPages; p++) {
+    const streamCmds = [...pages[p]];
+    streamCmds.push(`BT /F1 8.5 Tf 0.45 0.50 0.60 rg 1 0 0 1 ${marginX.toFixed(2)} 24.00 Tm (Page ${p + 1} of ${totalPages}) Tj ET`);
+    const stream = streamCmds.join('\n');
+    const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+    const pageId = addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 ${fontRegularId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+    pageIds.push(pageId);
+  }
+
+  objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
+
+  const catalogId = addObj(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  for (let i = 0; i < objects.length; i++) {
+    offsets.push(pdf.length);
+    pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+  }
+  const xrefPos = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i < offsets.length; i++) {
+    pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+  const bytes = new Uint8Array(pdf.length);
+  for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xFF;
+  return bytes;
+}
+
+function triggerPdfDownload(email) {
+  if (!lastSummary) return false;
+  const bytes = generateExamPdfBytes(email);
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'mcq-exam-report.pdf';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  return true;
+}
+
+function downloadPdfReport() {
+  if (!lastSummary) return;
+  const email = (document.getElementById('share-email')?.value || '').trim();
+  triggerPdfDownload(email);
+  setShareStatus('PDF downloaded: mcq-exam-report.pdf (includes all Right and Wrong questions & answers).', true);
+}
+
+function buildCompactEmailBody(email, maxEncodedLen) {
+  const s = lastSummary;
+  const rightNums = s.items.filter(x => x.isRight).map(x => 'Q' + x.num).join(', ') || 'None';
+  const wrongItems = s.items.filter(x => !x.isRight);
+  const header = [
+    'Java Backend & Microservices - Exam Result',
+    `Mail ID: ${email}`,
+    `Score: ${s.score} / ${s.items.length} (${s.pct}%)`,
+    `Right: ${s.score} | Wrong: ${s.wrongCount} | Unanswered: ${s.unansweredCount}`,
+    `Violations: ${s.violations} / ${MAX_VIOLATIONS}${s.autoSubmitted ? ' (Auto-Submitted)' : ''}`,
+    'Full PDF Report downloaded: mcq-exam-report.pdf (please attach to this email).',
+    '',
+    `Right Questions (${s.score}): ${rightNums}`,
+    '',
+    `Wrong & Unanswered Details (${wrongItems.length}):`
+  ].join('\n');
+
+  let body = header;
+  for (const it of wrongItems) {
+    const entry = `\nQ${it.num}: ${it.question}\n  Yours: ${it.selectedText} | Correct: ${it.correctText}`;
+    if (encodeURIComponent(body + entry + '\n\n[See attached mcq-exam-report.pdf for all 100 questions]').length > maxEncodedLen) {
+      body += '\n...\n[See downloaded mcq-exam-report.pdf for the full 100-question Right & Wrong report.]';
+      break;
+    }
+    body += entry;
+  }
+  return body;
+}
+
+function openComposeLink(url, newTab) {
+  const a = document.createElement('a');
+  a.href = url;
+  if (newTab) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function openGmailComposeFor(email) {
+  const subject = `MCQ Exam Result: ${lastSummary.score}/${lastSummary.items.length} (${lastSummary.pct}%)`;
+  const body = buildCompactEmailBody(email, 4800);
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  openComposeLink(gmailUrl, true);
+}
+
+function buildFullTextSummary(email) {
+  const s = lastSummary;
+  const wrongItems = s.items.filter(x => !x.isRight);
+  const rightItems = s.items.filter(x => x.isRight);
+  const wrongTxt = wrongItems.map(it => `Q${it.num} [${it.selectedIdx === null ? 'UNANSWERED' : 'WRONG'}]: ${it.question} | Yours: ${it.selectedText} | Correct: ${it.correctText}`).join('\n') || 'None';
+  const rightTxt = rightItems.map(it => `Q${it.num} [RIGHT]: ${it.question} | Ans: ${it.correctText}`).join('\n') || 'None';
+  return {
+    summary: `Score: ${s.score}/${s.items.length} (${s.pct}%) | Right: ${s.score} | Wrong: ${s.wrongCount} | Unanswered: ${s.unansweredCount} | Time Taken: ${formatTimer(s.elapsedSeconds)} | Violations: ${s.violations}/${MAX_VIOLATIONS}`,
+    wrongTxt,
+    rightTxt
+  };
+}
+
+async function sendViaFormSubmit(email) {
+  const txt = buildFullTextSummary(email);
+  const bytes = generateExamPdfBytes(email);
+  const fd = new FormData();
+  fd.append('_subject', `MCQ Exam Result: ${lastSummary.score}/${lastSummary.items.length} (${lastSummary.pct}%)`);
+  fd.append('_captcha', 'false');
+  fd.append('_template', 'table');
+  fd.append('Student_Mail_ID', email);
+  fd.append('Score_Summary', txt.summary);
+  fd.append('Wrong_And_Unanswered', txt.wrongTxt);
+  fd.append('Right_Questions', txt.rightTxt);
+  if (typeof File !== 'undefined') {
+    fd.append('attachment', new File([bytes], 'mcq-exam-report.pdf', { type: 'application/pdf' }));
+  }
+
+  let res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: fd
+  });
+  let data = await res.json().catch(() => ({}));
+  if (!res.ok && !String(data.message || '').toLowerCase().includes('activat')) {
+    res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `MCQ Exam Result: ${lastSummary.score}/${lastSummary.items.length} (${lastSummary.pct}%)`,
+        _captcha: 'false',
+        _template: 'table',
+        Student_Mail_ID: email,
+        Score_Summary: txt.summary,
+        Wrong_And_Unanswered: txt.wrongTxt,
+        Right_Questions: txt.rightTxt
+      })
+    });
+    data = await res.json().catch(() => ({}));
+  }
+  return { ok: res.ok, data };
+}
+
+async function downloadPdfAndSendMail() {
+  const email = validateShareEmail();
+  if (!email || !lastSummary) return;
+
+  const isGmail = isGmailAddress(email);
+  const sel = document.getElementById('mail-provider');
+  const mode = isGmail && sel ? sel.value : 'gmail-auto';
+
+  if (isGmail && mode === 'gmail-compose') {
+    openGmailComposeFor(email);
+    triggerPdfDownload(email);
+    setShareStatus(`PDF downloaded (mcq-exam-report.pdf) and opened Gmail compose for ${email}. Click Send in Gmail and attach the PDF if needed.`, 'ok');
+    return;
+  }
+
+  triggerPdfDownload(email);
+  const btn = document.getElementById('send-mail-btn');
+  if (btn) btn.disabled = true;
+
+  try {
+    if (window.location.protocol === 'file:') {
+      if (isGmail) {
+        openGmailComposeFor(email);
+        setShareStatus(
+          'PDF downloaded (mcq-exam-report.pdf) and opened Gmail compose. For silent FormSubmit auto-send with mail verification, run "node server.js" and open http://localhost:3000.',
+          'warn'
+        );
+      } else {
+        setShareStatus(
+          'PDF downloaded (mcq-exam-report.pdf). Direct auto-send requires http:// (run "node server.js" and open http://localhost:3000).',
+          'warn'
+        );
+      }
+      return;
+    }
+
+    setShareStatus(`PDF downloaded. Sending report to ${email} via FormSubmit...`, 'warn');
+    const { ok, data } = await sendViaFormSubmit(email);
+    const msg = String(data?.message || '');
+    const success = data?.success === true || data?.success === 'true';
+
+    if (success) {
+      setShareStatus(`PDF downloaded and exam report sent automatically to ${email}!`, 'ok');
+    } else if (/activat|confirm|verif/i.test(msg)) {
+      setShareStatus(
+        `Verification mail triggered for ${email}! Open Inbox/Spam, click FormSubmit's "Activate Form" link once, then click "Download PDF & Send Mail" again. (${msg})`,
+        'warn'
+      );
+    } else {
+      setShareStatus(
+        `Auto-send response (${ok ? 'info' : 'error'}): ${msg || 'FormSubmit could not send from this host.'}${isGmail ? ' Try switching the Gmail selector to "Gmail (Compose)".' : ''}`,
+        'err'
+      );
+    }
+  } catch (err) {
+    setShareStatus(
+      `PDF downloaded, but direct auto-send failed (${err?.message || 'network/CORS error'}).${isGmail ? ' Switch the Gmail selector to "Gmail (Compose)" to send manually.' : ''}`,
+      'err'
+    );
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function openResetConfirm() {
+  isModalOpen = true;
+  document.getElementById('confirm-modal').classList.remove('hidden');
+}
+
+function closeResetConfirm() {
+  document.getElementById('confirm-modal').classList.add('hidden');
+  isModalOpen = false;
+}
+
+function confirmResetQuiz() {
+  stopExamTimer();
+  clearSavedExamState();
+  closeResetConfirm();
+  closeWarningModal();
+  exitFullscreenSafe();
+  examStarted = false;
+  examSubmitted = false;
+  violations = 0;
+  violationLog = [];
+  remainingSeconds = EXAM_DURATION_SECONDS;
+  lastSummary = null;
+  wasFullscreen = false;
+  lastViolationAt = 0;
+  document.querySelectorAll('input[type=radio]').forEach(x => { x.checked = false; x.disabled = false; });
+  document.querySelectorAll('.option').forEach(x => x.classList.remove('correct', 'wrong'));
+  document.querySelectorAll('.feedback').forEach(x => { x.className = 'feedback'; x.innerHTML = ''; });
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('exam-area').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+  updateViolationBadge();
+  updateTimerBadge();
+  updateProgress(false);
+  updateFullscreenChip();
+  checkSavedExamPrompt();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script></body></html>
